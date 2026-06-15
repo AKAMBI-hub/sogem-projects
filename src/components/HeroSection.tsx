@@ -1,31 +1,8 @@
-import React, { useState, useEffect } from 'react';
+import React from 'react';
 import { ArrowRight, MapPin, Crown } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 
-const TARGET_DATE = new Date('2026-04-05T23:59:59');
-
-const useCountdown = () => {
-  const [timeLeft, setTimeLeft] = useState({ days: 0, hours: 0, minutes: 0, seconds: 0 });
-  useEffect(() => {
-    const calculate = () => {
-      const diff = TARGET_DATE.getTime() - new Date().getTime();
-      if (diff <= 0) return;
-      setTimeLeft({
-        days: Math.floor(diff / (1000 * 60 * 60 * 24)),
-        hours: Math.floor((diff / (1000 * 60 * 60)) % 24),
-        minutes: Math.floor((diff / (1000 * 60)) % 60),
-        seconds: Math.floor((diff / 1000) % 60),
-      });
-    };
-    calculate();
-    const interval = setInterval(calculate, 1000);
-    return () => clearInterval(interval);
-  }, []);
-  return timeLeft;
-};
-
 const HeroSection = () => {
-  const timeLeft = useCountdown();
 
   const scrollToReservation = () => {
     const element = document.getElementById('reservation');
@@ -57,45 +34,20 @@ const HeroSection = () => {
               </p>
             </div>
 
-            {/* Carré orange avec compte à rebours Pâques */}
+            {/* Carré orange promotionnel */}
             <div className="bg-sogem-orange text-white rounded-3xl p-6 md:p-8 mb-12 max-w-lg w-full transform transition duration-300 hover:scale-105 shadow-xl hover:shadow-2xl flex flex-col items-center">
-
-              <div className="text-xs font-bold tracking-widest uppercase text-white/70 mb-1">🐣 Offre Spéciale</div>
-              <h3 className="text-2xl md:text-3xl font-black mb-2 drop-shadow-sm">PÂQUES</h3>
-
-              <div className="bg-white/20 border border-white/40 rounded-full px-5 py-1 mb-3">
-                <span className="text-xl font-black">-20% sur nos tarifs</span>
+              <div className="text-center space-y-4">
+                <h3 className="text-xl md:text-2xl font-black drop-shadow-sm">🎉 OFFRE SPÉCIALE CHEZ SOGEM PALACE ! 🎉</h3>
+                <p className="text-sm md:text-base leading-relaxed">
+                  Profitez dès maintenant de nos tarifs réduits sur la location de salles, les espaces de coworking et nos services professionnels.
+                </p>
+                <p className="text-sm md:text-base leading-relaxed">
+                  C'est le moment idéal pour organiser vos réunions, formations et événements à moindre coût !
+                </p>
+                <p className="text-sm md:text-base font-semibold">
+                  📞 Contactez-nous dès aujourd'hui et bénéficiez de cette offre exceptionnelle.
+                </p>
               </div>
-
-              <p className="text-sm text-white/80 italic mb-5">Vivez ce temps pascal dans la productivité</p>
-
-              <div className="flex items-center gap-3 mb-5">
-                {[
-                  { value: timeLeft.days, label: 'Jours' },
-                  { value: timeLeft.hours, label: 'Heures' },
-                  { value: timeLeft.minutes, label: 'Min' },
-                  { value: timeLeft.seconds, label: 'Sec' },
-                ].map((item, i) => (
-                  <React.Fragment key={item.label}>
-                    <div className="text-center">
-                      <div className="bg-white/20 border border-white/40 rounded-xl px-3 py-2 min-w-[52px]">
-                        <div className="text-2xl font-black leading-none" style={{ fontVariantNumeric: 'tabular-nums' }}>
-                          {String(item.value).padStart(2, '0')}
-                        </div>
-                      </div>
-                      <div className="text-[10px] text-white/70 mt-1 font-semibold uppercase tracking-wide">{item.label}</div>
-                    </div>
-                    {i < 3 && <div className="text-2xl font-black text-white/60 mb-4">:</div>}
-                  </React.Fragment>
-                ))}
-              </div>
-
-              <button
-                onClick={scrollToReservation}
-                className="bg-white text-sogem-orange font-bold text-sm px-6 py-2 rounded-full shadow-md hover:scale-105 transition-transform"
-              >
-                Consulter l'offre →
-              </button>
             </div>
           </div>
 
