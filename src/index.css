@@ -22,13 +22,13 @@ All colors MUST be HSL.
     --primary: 14 88% 54%; /* SOGEM Orange */
     --primary-foreground: 0 0% 100%;
 
-    --secondary: 22.4 23.3% 49.6%; /* Brun argile #9C7761 */
+    --secondary: 45 93% 47%; /* Gold */
     --secondary-foreground: 0 0% 100%;
 
     --muted: 210 40% 96.1%;
     --muted-foreground: 215.4 16.3% 46.9%;
 
-    --accent: 22.4 23.3% 49.6%; /* Brun argile accent */
+    --accent: 45 93% 47%; /* Gold accent */
     --accent-foreground: 0 0% 100%;
 
     --destructive: 0 84.2% 60.2%;
@@ -42,7 +42,7 @@ All colors MUST be HSL.
 
     /* SOGEM specific colors */
     --sogem-orange: 14 88% 54%;
-    --sogem-gold: 22.4 23.3% 49.6%; /* Brun argile #9C7761 (ancien or remplacé) */
+    --sogem-gold: 45 93% 47%;
     --sogem-white: 0 0% 100%;
 
     --sidebar-background: 0 0% 98%;
@@ -215,49 +215,4 @@ All colors MUST be HSL.
 
 .btn-soft-animate:active {
   transform: scale(0.98);
-}
-
-/* Fiche recto / verso des formations (carte qui se retourne) */
-.flip-scene {
-  perspective: 2000px;
-}
-
-.flip-card {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
-}
-
-.flip-card.is-flipped {
-  transform: rotateY(180deg);
-}
-
-.flip-face {
-  position: absolute;
-  inset: 0;
-  -webkit-backface-visibility: hidden;
-  backface-visibility: hidden;
-}
-
-.flip-face-back {
-  transform: rotateY(180deg);
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .flip-card {
-    transition: none;
-  }
-}
-
-/* Taille de la vidéo publicitaire : la plus grande possible sans couvrir tout l'écran
-   (170px = barre « Fermer » + bouton du bas + marges) */
-.video-popup-frame {
-  aspect-ratio: 9 / 16;
-  height: min(calc(100vh - 170px), calc((100vw - 32px) * 16 / 9));
-}
-
-@supports (height: 100dvh) {
-  .video-popup-frame {
-    height: min(calc(100dvh - 170px), calc((100vw - 32px) * 16 / 9));
-  }
 }

@@ -110,24 +110,13 @@ export default {
 						opacity: '1',
 						transform: 'translateX(0)'
 					}
-				},
-				'close-attention': {
-					'0%, 70%, 100%': { transform: 'scale(1)' },
-					'80%': { transform: 'scale(1.08)' },
-					'90%': { transform: 'scale(0.97)' }
-				},
-				'close-ring': {
-					'0%': { transform: 'scale(1)', opacity: '0.8' },
-					'60%, 100%': { transform: 'scale(1.35)', opacity: '0' }
 				}
 			},
 			animation: {
 				'accordion-down': 'accordion-down 0.2s ease-out',
 				'accordion-up': 'accordion-up 0.2s ease-out',
 				'fade-in': 'fade-in 0.6s ease-out',
-				'slide-in-left': 'slide-in-left 0.6s ease-out',
-				'close-attention': 'close-attention 2.2s ease-in-out 0.6s infinite',
-				'close-ring': 'close-ring 2.2s ease-out 0.6s infinite'
+				'slide-in-left': 'slide-in-left 0.6s ease-out'
 			}
 		}
 	},
