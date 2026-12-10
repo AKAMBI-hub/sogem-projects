@@ -216,3 +216,48 @@ All colors MUST be HSL.
 .btn-soft-animate:active {
   transform: scale(0.98);
 }
+
+/* Fiche recto / verso des formations (carte qui se retourne) */
+.flip-scene {
+  perspective: 2000px;
+}
+
+.flip-card {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.8s cubic-bezier(0.4, 0.2, 0.2, 1);
+}
+
+.flip-card.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.flip-face {
+  position: absolute;
+  inset: 0;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
+}
+
+.flip-face-back {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .flip-card {
+    transition: none;
+  }
+}
+
+/* Taille de la vidéo publicitaire : la plus grande possible sans couvrir tout l'écran
+   (170px = barre « Fermer » + bouton du bas + marges) */
+.video-popup-frame {
+  aspect-ratio: 9 / 16;
+  height: min(calc(100vh - 170px), calc((100vw - 32px) * 16 / 9));
+}
+
+@supports (height: 100dvh) {
+  .video-popup-frame {
+    height: min(calc(100dvh - 170px), calc((100vw - 32px) * 16 / 9));
+  }
+}

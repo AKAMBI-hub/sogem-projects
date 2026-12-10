@@ -1,0 +1,13 @@
+# Dépendances et build
+node_modules/
+dist/
+
+# Fichiers personnels / sources brutes (ne pas mettre en ligne)
+infos/
+dossier/
+
+# Divers
+.DS_Store
+*.log
+.env
+.env.*
