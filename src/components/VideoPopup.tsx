@@ -3,26 +3,79 @@ import { useNavigate } from 'react-router-dom';
 import { X, Volume2, VolumeX, GraduationCap, ArrowRight } from 'lucide-react';
 
 const SEEN_KEY = 'sogem-video-popup-seen';
-const DELAY_MS = 3000;
+const VIDEO_SRC = '/formations/video-formations.mp4';
+const DELAY_MS = 3000; // délai minimum avant d'afficher la pub
+const MAX_WAIT_MS = 60000; // au-delà, connexion trop lente : on n'affiche pas la pub
 
 /**
  * Vidéo publicitaire des formations, affichée 3 secondes après l'arrivée
  * sur le site (une seule fois par visite). Elle ne prend pas tout l'écran
- * et se ferme facilement : bouton « Fermer », clic à côté, ou touche Échap.
+ * et se ferme toute seule à la fin de la lecture, ou avant avec le bouton
+ * « Fermer », un clic à côté, ou la touche Échap.
+ *
+ * La vidéo est téléchargée entièrement en arrière-plan avant d'être affichée,
+ * pour qu'elle ne se fige jamais sur une connexion lente :
+ * - prête avant 3 s : elle s'affiche à 3 s ;
+ * - prête plus tard : elle s'affiche dès que le téléchargement est terminé ;
+ * - pas prête après 60 s (ou mode économie de données) : pas de pub pour cette visite.
  */
 const VideoPopup = () => {
   const [isOpen, setIsOpen] = useState(false);
   const [isMuted, setIsMuted] = useState(true);
+  const [videoUrl, setVideoUrl] = useState<string | null>(null);
   const videoRef = useRef<HTMLVideoElement>(null);
   const navigate = useNavigate();
 
   useEffect(() => {
     if (sessionStorage.getItem(SEEN_KEY)) return;
-    const timer = setTimeout(() => {
+    const connection = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+    if (connection?.saveData) return;
+
+    const controller = new AbortController();
+    let objectUrl: string | null = null;
+    let minDelayDone = false;
+    let videoReady = false;
+    let cancelled = false;
+
+    const openIfReady = () => {
+      if (cancelled || !minDelayDone || !videoReady) return;
       setIsOpen(true);
       sessionStorage.setItem(SEEN_KEY, '1');
+    };
+
+    const minDelayTimer = setTimeout(() => {
+      minDelayDone = true;
+      openIfReady();
     }, DELAY_MS);
-    return () => clearTimeout(timer);
+
+    const giveUpTimer = setTimeout(() => {
+      if (videoReady) return;
+      cancelled = true;
+      controller.abort();
+    }, MAX_WAIT_MS);
+
+    fetch(VIDEO_SRC, { signal: controller.signal })
+      .then((response) => {
+        if (!response.ok) throw new Error(`HTTP ${response.status}`);
+        return response.blob();
+      })
+      .then((blob) => {
+        if (cancelled) return;
+        objectUrl = URL.createObjectURL(blob);
+        setVideoUrl(objectUrl);
+        videoReady = true;
+        clearTimeout(giveUpTimer);
+        openIfReady();
+      })
+      .catch(() => undefined); // échec ou abandon : simplement pas de pub
+
+    return () => {
+      cancelled = true;
+      controller.abort();
+      clearTimeout(minDelayTimer);
+      clearTimeout(giveUpTimer);
+      if (objectUrl) URL.revokeObjectURL(objectUrl);
+    };
   }, []);
 
   const close = useCallback(() => {
@@ -57,7 +110,7 @@ const VideoPopup = () => {
     navigate('/formation');
   };
 
-  if (!isOpen) return null;
+  if (!isOpen || !videoUrl) return null;
 
   return (
     <div
@@ -98,14 +151,14 @@ const VideoPopup = () => {
         <div className="video-popup-frame relative bg-black mx-auto">
           <video
             ref={videoRef}
-            src="/formations/video-formations.mp4"
+            src={videoUrl}
             poster="/formations/video-formations-poster.jpg"
             className="w-full h-full object-cover"
             autoPlay
             muted
-            loop
             playsInline
             preload="auto"
+            onEnded={close}
           />
 
           <button

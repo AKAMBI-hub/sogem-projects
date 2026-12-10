@@ -8,7 +8,7 @@ import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import FicheRectoVerso from '@/components/formation/FicheRectoVerso';
 
-const RENTREE = '07 décembre 2026';
+const INSCRIPTIONS = 'Inscriptions ouvertes toutes les semaines';
 
 const formationsCompletes = [
   {
@@ -105,7 +105,7 @@ const Formation = () => {
 
                 <div className="inline-flex items-center gap-2 bg-sogem-orange text-white rounded-2xl px-5 py-3 mb-8 shadow-lg">
                   <CalendarDays size={20} />
-                  <span className="font-semibold">Prochaine rentrée : {RENTREE}</span>
+                  <span className="font-semibold">{INSCRIPTIONS}</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row gap-3 justify-center md:justify-start">
@@ -185,7 +185,7 @@ const Formation = () => {
                   </div>
                   <p className="mt-auto text-sm text-gray-700 flex items-center gap-2">
                     <CalendarDays size={16} className="text-sogem-orange" />
-                    Rentrée : <span className="font-semibold text-sogem-orange">{RENTREE}</span>
+                    Inscription : <span className="font-semibold text-sogem-orange">toutes les semaines</span>
                   </p>
                 </div>
               ))}
@@ -321,7 +321,7 @@ const Formation = () => {
           <div className="container mx-auto px-4 max-w-4xl text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Prêt à vous lancer ?</h2>
             <p className="text-lg text-white/90 mb-8">
-              Contactez-nous pour vous inscrire ou poser vos questions. Prochaine rentrée le {RENTREE}.
+              Contactez-nous pour vous inscrire ou poser vos questions. Inscriptions ouvertes toutes les semaines.
             </p>
             <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 mb-8 text-white">
               <a href="tel:+2290195957142" className="inline-flex items-center justify-center gap-2 hover:underline">
