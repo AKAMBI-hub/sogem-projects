@@ -1,7 +1,7 @@
 import React, { useEffect } from 'react';
 import {
   CalendarDays, Clock, GraduationCap, BookOpen, Zap, Sparkles, CheckCircle2,
-  Wallet, Package, IdCard, Phone, MapPin, ArrowDown,
+  Wallet, Package, IdCard, Phone, Mail, MapPin, ArrowDown,
 } from 'lucide-react';
 import Header from '@/components/Header';
 import Footer from '@/components/Footer';
@@ -323,12 +323,15 @@ const Formation = () => {
             <p className="text-lg text-white/90 mb-8">
               Contactez-nous pour vous inscrire ou poser vos questions. Inscriptions ouvertes toutes les semaines.
             </p>
-            <div className="flex flex-col sm:flex-row justify-center gap-4 sm:gap-8 mb-8 text-white">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap justify-center gap-4 sm:gap-x-8 mb-8 text-white">
               <a href="tel:+2290195957142" className="inline-flex items-center justify-center gap-2 hover:underline">
                 <Phone size={18} /> +229 01 95 95 71 42
               </a>
               <a href="tel:+2290196533311" className="inline-flex items-center justify-center gap-2 hover:underline">
                 <Phone size={18} /> +229 01 96 53 33 11
+              </a>
+              <a href="mailto:sogem@sogempalace.com" className="inline-flex items-center justify-center gap-2 hover:underline">
+                <Mail size={18} /> sogem@sogempalace.com
               </a>
             </div>
             <a
@@ -341,7 +344,7 @@ const Formation = () => {
             </a>
             <p className="mt-8 text-sm text-white/80 flex items-start justify-center gap-2">
               <MapPin size={16} className="flex-shrink-0 mt-0.5" />
-              SOGEM PALACE, Tankpè : 2e von à gauche après la fin de la clôture IITA, en quittant le carrefour IITA pour le carrefour Tankpè
+              SOGEM PALACE, Tankpè : 2e vons à gauche après la fin de la clôture IITA, en quittant le carrefour IITA pour le carrefour Tankpè
             </p>
           </div>
         </section>
