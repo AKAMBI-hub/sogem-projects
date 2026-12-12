@@ -344,7 +344,7 @@ const Formation = () => {
             </a>
             <p className="mt-8 text-sm text-white/80 flex items-start justify-center gap-2">
               <MapPin size={16} className="flex-shrink-0 mt-0.5" />
-              SOGEM PALACE, Tankpè : 2e vons à gauche après la fin de la clôture IITA, en quittant le carrefour IITA pour le carrefour Tankpè
+              SOGEM PALACE, Tankpè : 2e Vons à gauche après la fin de la clôture IITA, en quittant le carrefour IITA pour le carrefour Tankpè
             </p>
           </div>
         </section>

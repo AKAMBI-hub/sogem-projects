@@ -1,5 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { Pause, Play, X, ChevronLeft, ChevronRight } from 'lucide-react';
+import LazyVideo from '@/components/media/LazyVideo';
 
 const GallerySlider = () => {
   const [currentSlide, setCurrentSlide] = useState(0);
@@ -104,7 +105,7 @@ const GallerySlider = () => {
         <div className="container mx-auto px-4">
           {/* En-tête */}
           <div className="text-center mb-16">
-            <h2 className="text-4xl font-bold text-gray-900 mb-4">Galerie Photos</h2>
+            <h2 className="text-4xl font-bold text-gray-900 mb-4">Galerie</h2>
             <p className="text-xl text-gray-600 max-w-3xl mx-auto">
               Découvrez nos espaces modernes et équipés pour votre confort et productivité
             </p>
@@ -173,6 +174,34 @@ const GallerySlider = () => {
                   width: `${((currentSlide + 1) / images.length) * 100}%`
                 }}
               ></div>
+            </div>
+          </div>
+
+          {/* Vidéos de présentation de l'établissement */}
+          <div className="max-w-5xl mx-auto mt-20">
+            <div className="text-center mb-10">
+              <h3 className="text-3xl font-bold text-gray-900 mb-3">SOGEM PALACE en vidéo</h3>
+              <p className="text-lg text-gray-600">Visitez l'établissement avant même de vous déplacer.</p>
+            </div>
+            <div className="grid sm:grid-cols-2 gap-10 lg:gap-16 justify-items-center">
+              <div className="w-full max-w-[300px]">
+                <LazyVideo
+                  src="/medias/presentation-officielle.mp4"
+                  poster="/medias/presentation-officielle.jpg"
+                  title="Présentation de SOGEM PALACE"
+                  duration="44 s"
+                />
+                <p className="mt-4 text-center text-gray-600">Nos espaces, nos services et comment nous trouver.</p>
+              </div>
+              <div className="w-full max-w-[300px]">
+                <LazyVideo
+                  src="/medias/presentation-focus.mp4"
+                  poster="/medias/presentation-focus.jpg"
+                  title="Visite des lieux"
+                  duration="1 min 32"
+                />
+                <p className="mt-4 text-center text-gray-600">Le reportage « Focus » : visite du bâtiment, des salles et des bureaux.</p>
+              </div>
             </div>
           </div>
         </div>
