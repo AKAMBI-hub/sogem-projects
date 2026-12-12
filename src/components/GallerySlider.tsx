@@ -183,16 +183,7 @@ const GallerySlider = () => {
               <h3 className="text-3xl font-bold text-gray-900 mb-3">SOGEM PALACE en vidéo</h3>
               <p className="text-lg text-gray-600">Visitez l'établissement avant même de vous déplacer.</p>
             </div>
-            <div className="grid sm:grid-cols-2 gap-10 lg:gap-16 justify-items-center">
-              <div className="w-full max-w-[300px]">
-                <LazyVideo
-                  src="/medias/presentation-officielle.mp4"
-                  poster="/medias/presentation-officielle.jpg"
-                  title="Présentation de SOGEM PALACE"
-                  duration="44 s"
-                />
-                <p className="mt-4 text-center text-gray-600">Nos espaces, nos services et comment nous trouver.</p>
-              </div>
+            <div className="flex justify-center">
               <div className="w-full max-w-[300px]">
                 <LazyVideo
                   src="/medias/presentation-focus.mp4"

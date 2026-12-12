@@ -24,13 +24,6 @@ const brvmPoints = [
 
 const autresMoments = [
   {
-    title: 'Séminaire de formation',
-    text: 'Salle aménagée en tables de travail pour un séminaire : participants installés, prise de notes et intervenant au micro.',
-    video: `${M}/seminaire.mp4`,
-    poster: `${M}/seminaire.jpg`,
-    duration: '1 min 30',
-  },
-  {
     title: 'Réception et banquet',
     text: 'Grande salle dressée pour un repas de réception : tables nappées, chaises habillées, centres de table et sonorisation.',
     video: `${M}/banquet.mp4`,
@@ -197,10 +190,10 @@ const Evenements = () => {
               </div>
 
               <LazyVideo
-                src={`${M}/brvm-formateur.mp4`}
-                poster={`${M}/brvm-formateur.jpg`}
-                title="Le mot du formateur"
-                duration="2 min 31"
+                src={`${M}/seminaire.mp4`}
+                poster={`${M}/seminaire.jpg`}
+                title="Séminaire de formation"
+                duration="1 min 30"
                 className="mx-auto max-w-[300px]"
               />
             </div>
@@ -216,7 +209,7 @@ const Evenements = () => {
                 Nos salles s'adaptent à chaque type d'événement.
               </p>
             </div>
-            <div className="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+            <div className="mx-auto grid max-w-3xl gap-10 sm:grid-cols-2">
               {autresMoments.map((m) => (
                 <article key={m.title} className="flex flex-col">
                   <LazyVideo src={m.video} poster={m.poster} title={m.title} duration={m.duration} className="mx-auto max-w-[300px]" />
