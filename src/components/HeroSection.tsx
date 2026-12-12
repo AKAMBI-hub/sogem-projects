@@ -68,11 +68,11 @@ const HeroSection = () => {
         </div>
 
         <div className="flex flex-col sm:flex-row gap-4 justify-center mt-16">
-          <Button onClick={scrollToReservation} size="lg" className="bg-sogem-gold hover:bg-sogem-gold/90 text-white font-bold text-lg px-10 py-5 rounded-full shadow-lg border-2 border-sogem-gold transform transition duration-300 hover:-translate-y-1 glow-effect">
+          <Button onClick={scrollToReservation} size="lg" className="bg-sogem-orange hover:bg-sogem-orange/90 text-white font-bold text-lg px-10 py-5 rounded-full shadow-lg border-2 border-sogem-orange transform transition duration-300 hover:-translate-y-1 glow-effect-outline">
             Réserver maintenant
             <ArrowRight size={24} className="ml-3" />
           </Button>
-          <Button variant="outline" size="lg" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="border-2 border-sogem-orange text-sogem-orange hover:bg-sogem-orange hover:text-white font-bold text-lg px-10 py-5 rounded-full transform transition duration-300 hover:-translate-y-1 glow-effect-outline">
+          <Button variant="outline" size="lg" onClick={() => document.getElementById('services')?.scrollIntoView({ behavior: 'smooth' })} className="border-2 border-sogem-gold text-sogem-gold hover:bg-sogem-gold hover:text-white font-bold text-lg px-10 py-5 rounded-full transform transition duration-300 hover:-translate-y-1 glow-effect">
             Découvrir nos services
           </Button>
         </div>
