@@ -22,6 +22,14 @@ const brvmPoints = [
   'Construire votre retraite',
 ];
 
+const temoignages = [
+  { quote: 'Le cadre est bien joli… Je n\'ai rien à reprocher.', who: 'Une cliente' },
+  { quote: 'Il y avait les toilettes qui étaient tellement propres. J\'ai également aimé l\'accueil.', who: 'Une cliente' },
+  { quote: 'C\'est nickel. Et à voir le climatiseur qui est tout le temps allumé…', who: 'Un client' },
+  { quote: 'Un accueil chaleureux.', who: 'Un client' },
+  { quote: 'On a aimé parfaitement. Venez découvrir !', who: 'Un client' },
+];
+
 const autresMoments = [
   {
     title: 'Réception et banquet',
@@ -224,6 +232,44 @@ const Evenements = () => {
                 alt="Salle de cérémonie décorée de ballons à SOGEM PALACE"
                 className="aspect-[4/3]"
               />
+            </div>
+          </div>
+        </section>
+
+        {/* Témoignages */}
+        <section className="bg-white py-16 md:py-20">
+          <div className="container mx-auto max-w-6xl px-4">
+            <div className="mb-12 text-center">
+              <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-sogem-orange/10 px-3 py-1 text-sm font-semibold text-sogem-orange">
+                <Quote size={15} /> Témoignages
+              </span>
+              <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Nos clients en parlent mieux que nous</h2>
+              <p className="mx-auto max-w-2xl text-lg text-gray-600">
+                Nous leur avons demandé ce qu'ils ont aimé chez nous. Voici ce qu'ils ont répondu.
+              </p>
+            </div>
+
+            <div className="grid items-center gap-10 md:grid-cols-[minmax(0,320px)_1fr] lg:gap-14">
+              <LazyVideo
+                src={`${M}/temoignages.mp4`}
+                poster={`${M}/temoignages.jpg`}
+                title="Nos clients nous parlent de leur satisfaction"
+                duration="1 min 49"
+                className="mx-auto max-w-[320px]"
+              />
+
+              <div className="grid gap-5 sm:grid-cols-2">
+                {temoignages.map((t, i) => (
+                  <figure
+                    key={t.quote}
+                    className={`rounded-2xl border-l-4 border-sogem-orange bg-gray-50 p-5 shadow-md ${i === 0 ? 'sm:col-span-2' : ''}`}
+                  >
+                    <Quote size={22} className="mb-2 text-sogem-orange/40" />
+                    <blockquote className="mb-3 italic leading-relaxed text-gray-800">« {t.quote} »</blockquote>
+                    <figcaption className="text-sm font-semibold text-gray-600">{t.who} · en vidéo</figcaption>
+                  </figure>
+                ))}
+              </div>
             </div>
           </div>
         </section>
