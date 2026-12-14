@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
-import { Calendar, Clock, Users, MessageCircle } from 'lucide-react';
+import { Calendar, Clock, Users, MessageCircle, Landmark } from 'lucide-react';
+import RibCopy, { BANQUE } from '@/components/RibCopy';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
@@ -285,6 +286,25 @@ Merci de me confirmer la disponibilité.`;
                       </div>
                     </div>
                   </div>
+                </CardContent>
+              </Card>
+
+              {/* Paiement par virement */}
+              <Card className="shadow-lg">
+                <CardHeader className="bg-muted">
+                  <CardTitle className="flex items-center text-foreground">
+                    <Landmark className="mr-2" size={20} />
+                    Paiement par virement
+                  </CardTitle>
+                </CardHeader>
+                <CardContent className="p-6">
+                  <p className="text-sm text-muted-foreground mb-3">
+                    Une fois votre réservation confirmée, vous pouvez régler par virement sur notre compte {BANQUE}.
+                  </p>
+                  <RibCopy compact />
+                  <p className="text-xs text-muted-foreground mt-3">
+                    Envoyez ensuite la preuve du virement sur WhatsApp.
+                  </p>
                 </CardContent>
               </Card>
 

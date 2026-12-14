@@ -7,6 +7,7 @@ import Header from '@/components/Header';
 import Footer from '@/components/Footer';
 import WhatsAppButton from '@/components/WhatsAppButton';
 import FicheRectoVerso from '@/components/formation/FicheRectoVerso';
+import RibCopy from '@/components/RibCopy';
 
 const INSCRIPTIONS = 'Inscriptions ouvertes toutes les semaines';
 
@@ -303,7 +304,11 @@ const Formation = () => {
                 <ul className="text-sm text-foreground space-y-1 list-disc pl-5">
                   <li>Paiement au centre</li>
                   <li>Versement de la première tranche pour les formations de longue durée</li>
+                  <li>Ou par virement bancaire (BOA) :</li>
                 </ul>
+                <div className="mt-3">
+                  <RibCopy compact />
+                </div>
               </div>
               <div className="bg-card rounded-2xl shadow-lg p-6">
                 <div className="flex items-center gap-2 mb-3">
