@@ -87,7 +87,7 @@ const Formation = () => {
             <div className="grid md:grid-cols-2 gap-12 items-center max-w-6xl mx-auto">
               <div className="text-center md:text-left animate-fade-in">
                 <div className="inline-flex items-center bg-gray-100 text-gray-700 rounded-full px-5 py-2.5 mb-6 border border-gray-200 shadow-sm">
-                  <GraduationCap size={16} className="mr-2 text-sogem-orange" />
+                  <GraduationCap size={16} className="mr-2 text-sogem-gold" />
                   <span className="text-sm font-medium tracking-wide">Cabinet SOGEM Consulting</span>
                 </div>
 
@@ -104,7 +104,7 @@ const Formation = () => {
                   ))}
                 </div>
 
-                <div className="inline-flex items-center gap-2 bg-sogem-orange text-white rounded-2xl px-5 py-3 mb-8 shadow-lg">
+                <div className="inline-flex items-center gap-2 bg-sogem-gold text-white rounded-2xl px-5 py-3 mb-8 shadow-lg">
                   <CalendarDays size={20} />
                   <span className="font-semibold">{INSCRIPTIONS}</span>
                 </div>
@@ -114,13 +114,13 @@ const Formation = () => {
                     href={WHATSAPP_URL}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center justify-center gap-2 bg-sogem-orange hover:bg-sogem-orange/90 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
+                    className="inline-flex items-center justify-center gap-2 bg-sogem-gold hover:bg-sogem-gold/90 text-white font-semibold py-3 px-6 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
                   >
                     S'inscrire sur WhatsApp
                   </a>
                   <button
                     onClick={() => scrollTo('fiche')}
-                    className="inline-flex items-center justify-center gap-2 border-2 border-sogem-orange text-sogem-orange hover:bg-sogem-orange hover:text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-300"
+                    className="inline-flex items-center justify-center gap-2 border-2 border-sogem-gold text-sogem-gold hover:bg-sogem-gold hover:text-white font-semibold py-2.5 px-6 rounded-lg transition-all duration-300"
                   >
                     Voir la fiche
                     <ArrowDown size={18} />
@@ -176,7 +176,7 @@ const Formation = () => {
                 <div key={f.title} className="bg-card rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 flex flex-col">
                   <h4 className="text-lg font-bold text-foreground mb-3">Formation en {f.title.toLowerCase()}</h4>
                   <div className="flex flex-wrap gap-2 mb-4 text-xs font-medium">
-                    <span className="bg-sogem-orange/10 text-sogem-orange rounded-full px-3 py-1">{f.formation}</span>
+                    <span className="bg-sogem-gold/10 text-sogem-gold rounded-full px-3 py-1">{f.formation}</span>
                     <span className="bg-gray-100 text-gray-700 rounded-full px-3 py-1">{f.stage}</span>
                   </div>
                   <div className="flex flex-wrap gap-1.5 mb-5">
@@ -185,8 +185,8 @@ const Formation = () => {
                     ))}
                   </div>
                   <p className="mt-auto text-sm text-gray-700 flex items-center gap-2">
-                    <CalendarDays size={16} className="text-sogem-orange" />
-                    Inscription : <span className="font-semibold text-sogem-orange">toutes les semaines</span>
+                    <CalendarDays size={16} className="text-sogem-gold" />
+                    Inscription : <span className="font-semibold text-sogem-gold">toutes les semaines</span>
                   </p>
                 </div>
               ))}
@@ -199,13 +199,13 @@ const Formation = () => {
                 <ul className="space-y-3 mb-5">
                   {formationsCourtes.map((f) => (
                     <li key={f} className="flex items-center gap-3 font-semibold text-foreground">
-                      <CheckCircle2 size={20} className="text-sogem-orange flex-shrink-0" />
+                      <CheckCircle2 size={20} className="text-sogem-gold flex-shrink-0" />
                       {f}
                     </li>
                   ))}
                 </ul>
                 <div className="flex flex-wrap gap-2 text-xs font-medium">
-                  <span className="bg-sogem-orange/10 text-sogem-orange rounded-full px-3 py-1">2 semaines</span>
+                  <span className="bg-sogem-gold/10 text-sogem-gold rounded-full px-3 py-1">2 semaines</span>
                   <span className="bg-gray-100 text-gray-700 rounded-full px-3 py-1">Inscription toutes les semaines</span>
                 </div>
               </div>
@@ -216,7 +216,7 @@ const Formation = () => {
                 <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                   {autresFormations.map((f) => (
                     <li key={f} className="flex items-center gap-3 font-semibold text-foreground">
-                      <CheckCircle2 size={20} className="text-sogem-orange flex-shrink-0" />
+                      <CheckCircle2 size={20} className="text-sogem-gold flex-shrink-0" />
                       {f}
                     </li>
                   ))}
@@ -231,7 +231,7 @@ const Formation = () => {
                 {/* Mobile : une carte par formation */}
                 <div className="sm:hidden space-y-3">
                   {tarifs.map((t) => (
-                    <div key={t.formation} className="bg-card rounded-xl shadow-md p-4 border-l-4 border-sogem-orange">
+                    <div key={t.formation} className="bg-card rounded-xl shadow-md p-4 border-l-4 border-sogem-gold">
                       <p className="font-semibold text-foreground mb-2">{t.formation}</p>
                       <div className="flex justify-between text-sm">
                         <span className="text-muted-foreground">Formation</span>
@@ -247,7 +247,7 @@ const Formation = () => {
                 <div className="hidden sm:block rounded-2xl shadow-lg overflow-hidden">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-sogem-orange text-white text-left">
+                      <tr className="bg-sogem-gold text-white text-left">
                         <th className="px-4 py-3 font-semibold">Formation</th>
                         <th className="px-4 py-3 font-semibold text-right whitespace-nowrap">Frais de formation</th>
                         <th className="px-4 py-3 font-semibold text-right whitespace-nowrap">Frais d'inscription</th>
@@ -270,10 +270,10 @@ const Formation = () => {
                 <SectionTitle icon={Clock}>Horaires des cours</SectionTitle>
                 <div className="space-y-4">
                   {horaires.map((h) => (
-                    <div key={h.vague} className="bg-card rounded-2xl shadow-lg p-5 border-l-4 border-sogem-orange">
+                    <div key={h.vague} className="bg-card rounded-2xl shadow-lg p-5 border-l-4 border-sogem-gold">
                       <p className="font-bold text-foreground">{h.vague}</p>
                       <p className="text-sm text-muted-foreground">{h.jours}</p>
-                      <p className="text-lg font-semibold text-sogem-orange mt-1">{h.heures}</p>
+                      <p className="text-lg font-semibold text-sogem-gold mt-1">{h.heures}</p>
                     </div>
                   ))}
                 </div>
@@ -285,7 +285,7 @@ const Formation = () => {
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               <div className="bg-card rounded-2xl shadow-lg p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Package size={20} className="text-sogem-orange" />
+                  <Package size={20} className="text-sogem-gold" />
                   <h4 className="font-bold text-foreground">Fournitures</h4>
                 </div>
                 <p className="text-sm text-muted-foreground mb-2">Formation en secrétariat bureautique et graphisme :</p>
@@ -298,7 +298,7 @@ const Formation = () => {
               </div>
               <div className="bg-card rounded-2xl shadow-lg p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <Wallet size={20} className="text-sogem-orange" />
+                  <Wallet size={20} className="text-sogem-gold" />
                   <h4 className="font-bold text-foreground">Modalités de paiement</h4>
                 </div>
                 <ul className="text-sm text-foreground space-y-1 list-disc pl-5">
@@ -312,7 +312,7 @@ const Formation = () => {
               </div>
               <div className="bg-card rounded-2xl shadow-lg p-6">
                 <div className="flex items-center gap-2 mb-3">
-                  <IdCard size={20} className="text-sogem-orange" />
+                  <IdCard size={20} className="text-sogem-gold" />
                   <h4 className="font-bold text-foreground">Pièce à fournir</h4>
                 </div>
                 <p className="text-sm text-foreground">Carte CIP pour l'inscription.</p>
@@ -322,7 +322,7 @@ const Formation = () => {
         </section>
 
         {/* Contact */}
-        <section className="py-16 bg-sogem-orange text-white">
+        <section className="py-16 bg-sogem-gold text-white">
           <div className="container mx-auto px-4 max-w-4xl text-center">
             <h2 className="text-3xl md:text-4xl font-bold mb-4">Prêt à vous lancer ?</h2>
             <p className="text-lg text-white/90 mb-8">
@@ -343,7 +343,7 @@ const Formation = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 bg-white text-sogem-orange font-bold py-3 px-8 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-xl"
+              className="inline-flex items-center justify-center gap-2 bg-white text-sogem-gold font-bold py-3 px-8 rounded-lg transition-all duration-300 hover:scale-[1.03] hover:shadow-xl"
             >
               S'inscrire sur WhatsApp
             </a>

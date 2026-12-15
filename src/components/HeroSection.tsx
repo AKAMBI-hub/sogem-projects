@@ -35,7 +35,7 @@ const HeroSection = () => {
             </div>
 
             {/* Carré orange promotionnel */}
-            <div className="bg-sogem-orange text-white rounded-3xl p-6 md:p-8 mb-12 max-w-lg w-full transform transition duration-300 hover:scale-105 shadow-xl hover:shadow-2xl flex flex-col items-center">
+            <div className="bg-sogem-gold text-white rounded-3xl p-6 md:p-8 mb-12 max-w-lg w-full transform transition duration-300 hover:scale-105 shadow-xl hover:shadow-2xl flex flex-col items-center">
               <div className="text-center space-y-4">
                 <h3 className="text-xl md:text-2xl font-black drop-shadow-sm">🎉 OFFRE SPÉCIALE CHEZ SOGEM PALACE ! 🎉</h3>
                 <p className="text-sm md:text-base leading-relaxed">

@@ -19,7 +19,7 @@ All colors MUST be HSL.
     --popover-foreground: 222.2 84% 4.9%;
 
     /* Company colors: Orange, Gold, White */
-    --primary: 14 88% 54%; /* SOGEM Orange */
+    --primary: 22.4 23.3% 49.6%; /* Brun argile (couleur dominante) */
     --primary-foreground: 0 0% 100%;
 
     --secondary: 22.4 23.3% 49.6%; /* Brun argile #9C7761 */
@@ -36,7 +36,7 @@ All colors MUST be HSL.
 
     --border: 214.3 31.8% 91.4%;
     --input: 214.3 31.8% 91.4%;
-    --ring: 14 88% 54%; /* Orange ring */
+    --ring: 22.4 23.3% 49.6%; /* Brun argile */
 
     --radius: 0.5rem;
 

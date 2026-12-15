@@ -104,15 +104,15 @@ const ApartmentSection = () => {
               <h3 className="text-2xl font-bold text-gray-900 mb-6">Appartements Meublés</h3>
               <div className="space-y-4">
                 <div className="flex items-center space-x-3 text-gray-700">
-                  <Bed className="text-sogem-orange" size={20} />
+                  <Bed className="text-sogem-gold" size={20} />
                   <span>Appartements entièrement meublés et équipés</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-700">
-                  <Bath className="text-sogem-orange" size={20} />
+                  <Bath className="text-sogem-gold" size={20} />
                   <span>Salles de bain modernes avec eau chaude</span>
                 </div>
                 <div className="flex items-center space-x-3 text-gray-700">
-                  <MapPin className="text-sogem-orange" size={20} />
+                  <MapPin className="text-sogem-gold" size={20} />
                   <span>Emplacement privilégié au cœur de Cotonou et de Calavi</span>
                 </div>
               </div>
@@ -133,7 +133,7 @@ const ApartmentSection = () => {
             {/* Bouton de contact */}
             <button
               onClick={handleWhatsAppContact}
-              className="w-full bg-sogem-orange hover:bg-sogem-orange/90 text-white font-semibold py-4 px-6 rounded-xl flex items-center justify-center space-x-3 transition-all shadow-lg hover:shadow-xl"
+              className="w-full bg-sogem-gold hover:bg-sogem-gold/90 text-white font-semibold py-4 px-6 rounded-xl flex items-center justify-center space-x-3 transition-all shadow-lg hover:shadow-xl"
             >
               <MessageCircle size={20} />
               <span>Contactez-nous pour plus d'infos</span>

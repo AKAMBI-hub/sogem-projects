@@ -48,7 +48,7 @@ const autresMoments = [
 ];
 
 const Tag = ({ icon: Icon, children }: { icon: React.ElementType; children: React.ReactNode }) => (
-  <span className="inline-flex items-center gap-1.5 rounded-full bg-sogem-orange/10 px-3 py-1 text-sm font-semibold text-sogem-orange">
+  <span className="inline-flex items-center gap-1.5 rounded-full bg-sogem-gold/10 px-3 py-1 text-sm font-semibold text-sogem-gold">
     <Icon size={15} /> {children}
   </span>
 );
@@ -72,7 +72,7 @@ const Evenements = () => {
         <section className="bg-white pt-28 pb-16 md:pb-20">
           <div className="container mx-auto max-w-4xl px-4 text-center animate-fade-in">
             <div className="mb-6 inline-flex items-center rounded-full border border-gray-200 bg-gray-100 px-5 py-2.5 text-gray-700 shadow-sm">
-              <PartyPopper size={16} className="mr-2 text-sogem-orange" />
+              <PartyPopper size={16} className="mr-2 text-sogem-gold" />
               <span className="text-sm font-medium tracking-wide">Événements à SOGEM PALACE</span>
             </div>
             <h1 className="mb-6 text-3xl font-extrabold leading-tight tracking-tight text-gray-900 sm:text-4xl lg:text-5xl">
@@ -85,7 +85,7 @@ const Evenements = () => {
             <div className="flex flex-col justify-center gap-3 sm:flex-row">
               <button
                 onClick={() => scrollTo('evenements-liste')}
-                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sogem-orange px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-sogem-orange/90 hover:shadow-lg active:scale-[0.98]"
+                className="inline-flex items-center justify-center gap-2 rounded-lg bg-sogem-gold px-6 py-3 font-semibold text-white transition-all duration-300 hover:scale-[1.02] hover:bg-sogem-gold/90 hover:shadow-lg active:scale-[0.98]"
               >
                 Voir les événements
                 <ArrowDown size={18} />
@@ -94,7 +94,7 @@ const Evenements = () => {
                 href={WHATSAPP_URL}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-sogem-orange px-6 py-2.5 font-semibold text-sogem-orange transition-all duration-300 hover:bg-sogem-orange hover:text-white"
+                className="inline-flex items-center justify-center gap-2 rounded-lg border-2 border-sogem-gold px-6 py-2.5 font-semibold text-sogem-gold transition-all duration-300 hover:bg-sogem-gold hover:text-white"
               >
                 Organiser mon événement
               </a>
@@ -133,8 +133,8 @@ const Evenements = () => {
                 />
 
                 {/* Témoignage */}
-                <figure className="rounded-2xl border-l-4 border-sogem-orange bg-white p-6 shadow-lg md:p-8">
-                  <Quote size={32} className="mb-3 text-sogem-orange/40" />
+                <figure className="rounded-2xl border-l-4 border-sogem-gold bg-white p-6 shadow-lg md:p-8">
+                  <Quote size={32} className="mb-3 text-sogem-gold/40" />
                   <blockquote className="mb-5 text-lg italic leading-relaxed text-gray-800">
                     « Votre professionnalisme, votre accueil et votre rigueur ont fait de SOGEM PALACE le
                     cadre idéal pour une soirée réussie à 100 %. Le COCIS vous recommande. »
@@ -185,7 +185,7 @@ const Evenements = () => {
                 <ul className="mb-6 space-y-3">
                   {brvmPoints.map((point) => (
                     <li key={point} className="flex items-start gap-2 text-gray-700">
-                      <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-sogem-orange" />
+                      <CheckCircle2 size={20} className="mt-0.5 flex-shrink-0 text-sogem-gold" />
                       {point}
                     </li>
                   ))}
@@ -240,7 +240,7 @@ const Evenements = () => {
         <section className="bg-white py-16 md:py-20">
           <div className="container mx-auto max-w-6xl px-4">
             <div className="mb-12 text-center">
-              <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-sogem-orange/10 px-3 py-1 text-sm font-semibold text-sogem-orange">
+              <span className="mb-4 inline-flex items-center gap-1.5 rounded-full bg-sogem-gold/10 px-3 py-1 text-sm font-semibold text-sogem-gold">
                 <Quote size={15} /> Témoignages
               </span>
               <h2 className="mb-4 text-3xl font-bold text-gray-900 md:text-4xl">Nos clients en parlent mieux que nous</h2>
@@ -262,9 +262,9 @@ const Evenements = () => {
                 {temoignages.map((t, i) => (
                   <figure
                     key={t.quote}
-                    className={`rounded-2xl border-l-4 border-sogem-orange bg-gray-50 p-5 shadow-md ${i === 0 ? 'sm:col-span-2' : ''}`}
+                    className={`rounded-2xl border-l-4 border-sogem-gold bg-gray-50 p-5 shadow-md ${i === 0 ? 'sm:col-span-2' : ''}`}
                   >
-                    <Quote size={22} className="mb-2 text-sogem-orange/40" />
+                    <Quote size={22} className="mb-2 text-sogem-gold/40" />
                     <blockquote className="mb-3 italic leading-relaxed text-gray-800">« {t.quote} »</blockquote>
                     <figcaption className="text-sm font-semibold text-gray-600">{t.who} · en vidéo</figcaption>
                   </figure>
@@ -275,7 +275,7 @@ const Evenements = () => {
         </section>
 
         {/* Appel à l'action */}
-        <section className="bg-sogem-orange py-16 text-white">
+        <section className="bg-sogem-gold py-16 text-white">
           <div className="container mx-auto max-w-4xl px-4 text-center">
             <Sparkles size={36} className="mx-auto mb-4 text-white/80" />
             <h2 className="mb-4 text-3xl font-bold md:text-4xl">Votre événement chez nous ?</h2>
@@ -298,7 +298,7 @@ const Evenements = () => {
               href={WHATSAPP_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-bold text-sogem-orange transition-all duration-300 hover:scale-[1.03] hover:shadow-xl"
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-white px-8 py-3 font-bold text-sogem-gold transition-all duration-300 hover:scale-[1.03] hover:shadow-xl"
             >
               Réserver sur WhatsApp
             </a>

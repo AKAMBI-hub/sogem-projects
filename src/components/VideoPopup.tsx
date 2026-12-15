@@ -130,7 +130,7 @@ const VideoPopup = () => {
         {/* Barre du haut avec le bouton Fermer bien visible */}
         <div className="flex items-center justify-between gap-3 px-3 py-2 border-b">
           <div className="flex items-center gap-2 min-w-0">
-            <div className="w-8 h-8 rounded-lg bg-sogem-orange flex items-center justify-center flex-shrink-0">
+            <div className="w-8 h-8 rounded-lg bg-sogem-gold flex items-center justify-center flex-shrink-0">
               <GraduationCap size={18} className="text-white" />
             </div>
             <span className="text-sm font-semibold text-gray-900 truncate">Nos formations</span>
@@ -138,10 +138,10 @@ const VideoPopup = () => {
 
           <button
             onClick={close}
-            className="relative flex items-center gap-1.5 rounded-full bg-gray-900 hover:bg-gray-700 text-white pl-3 pr-2.5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sogem-orange focus-visible:ring-offset-2 motion-safe:animate-close-attention"
+            className="relative flex items-center gap-1.5 rounded-full bg-gray-900 hover:bg-gray-700 text-white pl-3 pr-2.5 py-2 text-sm font-semibold transition-colors focus:outline-none focus-visible:ring-2 focus-visible:ring-sogem-gold focus-visible:ring-offset-2 motion-safe:animate-close-attention"
             aria-label="Fermer la vidéo"
           >
-            <span className="absolute inset-0 rounded-full bg-sogem-orange/50 motion-safe:animate-close-ring pointer-events-none" aria-hidden="true" />
+            <span className="absolute inset-0 rounded-full bg-sogem-gold/50 motion-safe:animate-close-ring pointer-events-none" aria-hidden="true" />
             <span className="relative">Fermer</span>
             <X size={18} strokeWidth={3} className="relative" />
           </button>
@@ -175,7 +175,7 @@ const VideoPopup = () => {
         <div className="p-3">
           <button
             onClick={goToFormations}
-            className="w-full flex items-center justify-center gap-2 bg-sogem-orange hover:bg-sogem-orange/90 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-[0.98]"
+            className="w-full flex items-center justify-center gap-2 bg-sogem-gold hover:bg-sogem-gold/90 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-[0.98]"
           >
             Découvrir les formations
             <ArrowRight size={18} />

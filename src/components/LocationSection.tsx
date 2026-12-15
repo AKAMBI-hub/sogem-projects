@@ -63,7 +63,7 @@ const LocationSection = () => {
                     <p className="text-gray-600 leading-relaxed">
                       Fin clôture IITA, 2e Vons à gauche en quittant Carrefour IITA pour Tankpè Carrefour
                     </p>
-                    <p className="text-sm text-sogem-orange font-semibold mt-2">
+                    <p className="text-sm text-sogem-gold font-semibold mt-2">
                       Tankpè, Abomey-Calavi - Bénin
                     </p>
                   </div>
@@ -128,8 +128,8 @@ const LocationSection = () => {
                   <div className="absolute top-4 left-4 bg-white bg-opacity-95 backdrop-blur-sm rounded-lg p-4 max-w-xs">
                     <h4 className="font-bold text-gray-900 mb-1">SOGEM PALACE</h4>
                     <p className="text-sm text-gray-600">Centre d'affaires & Coworking</p>
-                    <div className="flex items-center mt-2 text-xs text-sogem-orange">
-                      <div className="w-2 h-2 bg-sogem-orange rounded-full mr-2"></div>
+                    <div className="flex items-center mt-2 text-xs text-sogem-gold">
+                      <div className="w-2 h-2 bg-sogem-gold rounded-full mr-2"></div>
                       <span>Ouvert maintenant</span>
                     </div>
                   </div>
@@ -139,11 +139,11 @@ const LocationSection = () => {
 
             {/* Boutons d'action pour la carte */}
             <div className="flex flex-col sm:flex-row gap-4 mt-6">
-              <Button onClick={() => window.open('https://www.google.com/maps/dir//SOGEM+PALACE,+Abomey-Calavi,+Benin/@6.420203724356898,2.3206378741315197,17z', '_blank')} className="flex-1 bg-sogem-orange hover:bg-sogem-gold text-white">
+              <Button onClick={() => window.open('https://www.google.com/maps/dir//SOGEM+PALACE,+Abomey-Calavi,+Benin/@6.420203724356898,2.3206378741315197,17z', '_blank')} className="flex-1 bg-sogem-gold hover:bg-sogem-gold text-white">
                 <MapPin className="mr-2" size={16} />
                 Itinéraire Google Maps
               </Button>
-              <Button variant="outline" onClick={handleShare} className="flex-1 border-sogem-orange text-sogem-orange hover:bg-sogem-orange hover:text-white relative">
+              <Button variant="outline" onClick={handleShare} className="flex-1 border-sogem-gold text-sogem-gold hover:bg-sogem-gold hover:text-white relative">
                 <Share2 className="mr-2" size={16} />
                 Partager l'adresse
                 {message && (

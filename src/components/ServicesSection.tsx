@@ -104,7 +104,7 @@ const ServicesSection = () => {
                   <Crown className="text-white" size={20} />
                 </div>
                 <CardTitle className="text-xl text-foreground">{service.title}</CardTitle>
-                <p className="text-sm text-sogem-orange font-medium">{service.subtitle}</p>
+                <p className="text-sm text-sogem-gold font-medium">{service.subtitle}</p>
               </CardHeader>
 
               <CardContent className="space-y-4">
@@ -112,7 +112,7 @@ const ServicesSection = () => {
 
                 <button 
                   onClick={scrollToReservation}
-                  className="w-full bg-sogem-orange hover:bg-sogem-orange/90 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
+                  className="w-full bg-sogem-gold hover:bg-sogem-gold/90 text-white font-semibold py-3 px-4 rounded-lg transition-all duration-300 hover:scale-[1.02] hover:shadow-lg active:scale-[0.98]"
                 >
                   Réserver
                 </button>

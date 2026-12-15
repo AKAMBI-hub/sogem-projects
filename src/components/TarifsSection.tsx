@@ -108,8 +108,8 @@ const Choix = ({
           onClick={() => onChange(o.value)}
           className={`rounded-full border px-3 py-1 text-sm font-medium transition-colors ${
             value === o.value
-              ? 'border-sogem-orange bg-sogem-orange text-white'
-              : 'border-gray-300 bg-white text-gray-700 hover:border-sogem-orange hover:text-sogem-orange'
+              ? 'border-sogem-gold bg-sogem-gold text-white'
+              : 'border-gray-300 bg-white text-gray-700 hover:border-sogem-gold hover:text-sogem-gold'
           }`}
         >
           {o.label}

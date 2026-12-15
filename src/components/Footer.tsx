@@ -6,7 +6,7 @@ const Footer = () => {
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-12">
           {/* Logo et description */}
           <div className="lg:col-span-2">
-            <h3 className="text-3xl font-bold text-sogem-orange mb-4">SOGEM PALACE</h3>
+            <h3 className="text-3xl font-bold text-sogem-gold mb-4">SOGEM PALACE</h3>
             <p className="text-gray-300 mb-6 leading-relaxed max-w-lg">
               Centre d'affaires et espace de coworking premium situé à Tankpè. 
               L'endroit idéal pour développer vos projets dans un environnement professionnel et convivial.
@@ -31,7 +31,7 @@ const Footer = () => {
                 <div className="w-8 h-8 bg-sogem-gold rounded-md flex items-center justify-center flex-shrink-0 mr-3">
                   <Phone size={16} className="text-white" />
                 </div>
-                <a href="tel:+2290195957142" className="text-gray-300 hover:text-sogem-orange transition-colors duration-200 mt-0.5">
+                <a href="tel:+2290195957142" className="text-gray-300 hover:text-sogem-gold transition-colors duration-200 mt-0.5">
                   +229 01 95 95 71 42
                 </a>
               </div>
@@ -39,7 +39,7 @@ const Footer = () => {
                 <div className="w-8 h-8 bg-sogem-gold rounded-md flex items-center justify-center flex-shrink-0 mr-3">
                   <Mail size={16} className="text-white" />
                 </div>
-                <a href="mailto:sogem@sogempalace.com" className="text-gray-300 hover:text-sogem-orange transition-colors duration-200 mt-0.5 break-all">
+                <a href="mailto:sogem@sogempalace.com" className="text-gray-300 hover:text-sogem-gold transition-colors duration-200 mt-0.5 break-all">
                   sogem@sogempalace.com
                 </a>
               </div>
