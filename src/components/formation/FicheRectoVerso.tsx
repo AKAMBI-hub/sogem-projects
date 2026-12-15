@@ -23,7 +23,7 @@ const FicheRectoVerso = () => {
                 key={face.key}
                 onClick={() => setIsFlipped(i === 1)}
                 className={`px-6 py-2 rounded-full text-sm font-semibold transition-all duration-300 ${
-                  active ? 'bg-sogem-gold text-white shadow' : 'text-gray-600 hover:text-sogem-gold'
+                  active ? 'bg-sogem-orange text-white shadow' : 'text-gray-600 hover:text-sogem-orange'
                 }`}
                 aria-pressed={active}
               >
@@ -38,7 +38,7 @@ const FicheRectoVerso = () => {
       <button
         type="button"
         onClick={() => setIsFlipped((f) => !f)}
-        className="flip-scene block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sogem-gold focus-visible:ring-offset-4 rounded-2xl"
+        className="flip-scene block w-full cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-sogem-orange focus-visible:ring-offset-4 rounded-2xl"
         aria-label={`Retourner la fiche (face affichée : ${current.label.toLowerCase()})`}
       >
         <div className={`flip-card w-full ${isFlipped ? 'is-flipped' : ''}`} style={{ aspectRatio: '1748 / 1240' }}>
@@ -57,7 +57,7 @@ const FicheRectoVerso = () => {
       <div className="flex flex-wrap justify-center gap-3 mt-6">
         <button
           onClick={() => setIsFlipped((f) => !f)}
-          className="inline-flex items-center gap-2 bg-sogem-gold hover:bg-sogem-gold/90 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-[0.98]"
+          className="inline-flex items-center gap-2 bg-sogem-orange hover:bg-sogem-orange/90 text-white font-semibold py-2.5 px-5 rounded-lg transition-all duration-300 hover:shadow-lg active:scale-[0.98]"
         >
           <RotateCw size={18} />
           Retourner la fiche
@@ -66,7 +66,7 @@ const FicheRectoVerso = () => {
           href={current.src}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex items-center gap-2 border-2 border-sogem-gold text-sogem-gold hover:bg-sogem-gold hover:text-white font-semibold py-2 px-5 rounded-lg transition-all duration-300"
+          className="inline-flex items-center gap-2 border-2 border-sogem-orange text-sogem-orange hover:bg-sogem-orange hover:text-white font-semibold py-2 px-5 rounded-lg transition-all duration-300"
         >
           <Maximize2 size={18} />
           Agrandir

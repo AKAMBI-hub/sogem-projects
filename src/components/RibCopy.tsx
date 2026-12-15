@@ -29,7 +29,7 @@ const RibCopy = ({ compact = false }: { compact?: boolean }) => {
     <div className={compact ? '' : 'rounded-xl border border-gray-200 bg-white p-4'}>
       {!compact && (
         <p className="mb-2 flex items-center gap-2 text-sm font-medium text-muted-foreground">
-          <Landmark size={16} className="text-sogem-gold" /> Virement bancaire · {BANQUE}
+          <Landmark size={16} className="text-sogem-orange" /> Virement bancaire · {BANQUE}
         </p>
       )}
       <div className="flex items-center gap-2 rounded-lg bg-gray-100 p-2 pl-3">
@@ -40,7 +40,7 @@ const RibCopy = ({ compact = false }: { compact?: boolean }) => {
           type="button"
           onClick={copy}
           className={`flex flex-shrink-0 items-center gap-1.5 rounded-md px-3 py-2 text-sm font-semibold text-white transition-colors ${
-            copied ? 'bg-green-600' : 'bg-sogem-gold hover:bg-sogem-gold/90'
+            copied ? 'bg-green-600' : 'bg-sogem-orange hover:bg-sogem-orange/90'
           }`}
           aria-label="Copier le RIB"
         >

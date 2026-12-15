@@ -48,7 +48,7 @@ const Header = () => {
     return [
       mobile ? 'block px-4' : '',
       'transition-colors cursor-pointer',
-      active ? 'text-sogem-gold font-semibold' : 'text-gray-700 hover:text-sogem-gold',
+      active ? 'text-sogem-orange font-semibold' : 'text-gray-700 hover:text-sogem-orange',
     ].join(' ');
   };
 
@@ -106,13 +106,13 @@ const Header = () => {
           <div className="hidden lg:flex items-center space-x-4">
             <div className="flex items-center space-x-1 text-sm text-gray-600">
               <Phone size={16} />
-              <a href="tel:+2290195957142" className="hover:text-sogem-gold transition-colors">
+              <a href="tel:+2290195957142" className="hover:text-sogem-orange transition-colors">
                 +229 01 95 95 71 42
               </a>
             </div>
             <Button
               onClick={() => scrollToSection('reservation')}
-              className="bg-sogem-gold hover:bg-sogem-gold/90 text-white"
+              className="bg-sogem-orange hover:bg-sogem-orange-dark text-white"
             >
               Réserver
             </Button>
@@ -136,13 +136,13 @@ const Header = () => {
               <div className="px-4 pt-4 border-t">
                 <div className="flex items-center space-x-2 mb-3">
                   <Phone size={16} />
-                  <a href="tel:+2290195957142" className="text-sogem-gold">
+                  <a href="tel:+2290195957142" className="text-sogem-orange">
                     +229 01 95 95 71 42
                   </a>
                 </div>
                 <Button
                   onClick={() => scrollToSection('reservation')}
-                  className="w-full bg-sogem-gold hover:bg-sogem-gold/90 text-white"
+                  className="w-full bg-sogem-orange hover:bg-sogem-orange-dark text-white"
                 >
                   Réserver maintenant
                 </Button>

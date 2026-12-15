@@ -108,7 +108,7 @@ const GallerySection = () => {
             {/* Bouton fermer */}
             <button
               onClick={closeLightbox}
-              className="absolute top-6 right-6 text-white hover:text-sogem-gold transition-colors z-10"
+              className="absolute top-6 right-6 text-white hover:text-sogem-orange transition-colors z-10"
             >
               <X size={32} />
             </button>
@@ -119,7 +119,7 @@ const GallerySection = () => {
                 e.stopPropagation();
                 previousImage();
               }}
-              className="absolute left-6 top-1/2 transform -translate-y-1/2 text-white hover:text-sogem-gold transition-colors z-10"
+              className="absolute left-6 top-1/2 transform -translate-y-1/2 text-white hover:text-sogem-orange transition-colors z-10"
             >
               <ChevronLeft size={48} />
             </button>
@@ -130,7 +130,7 @@ const GallerySection = () => {
                 e.stopPropagation();
                 nextImage();
               }}
-              className="absolute right-6 top-1/2 transform -translate-y-1/2 text-white hover:text-sogem-gold transition-colors z-10"
+              className="absolute right-6 top-1/2 transform -translate-y-1/2 text-white hover:text-sogem-orange transition-colors z-10"
             >
               <ChevronRight size={48} />
             </button>

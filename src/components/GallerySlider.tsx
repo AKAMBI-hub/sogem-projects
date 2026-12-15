@@ -150,7 +150,7 @@ const GallerySlider = () => {
                   onClick={() => goToSlide(index)}
                   className={`relative flex-shrink-0 w-24 h-16 md:w-28 md:h-20 rounded-lg overflow-hidden transition-all duration-300 ${
                     index === currentSlide
-                      ? 'ring-4 ring-sogem-gold scale-110'
+                      ? 'ring-4 ring-sogem-orange scale-110'
                       : 'opacity-60 hover:opacity-100'
                   }`}
                 >
@@ -160,7 +160,7 @@ const GallerySlider = () => {
                     className="w-full h-full object-cover"
                   />
                   {index === currentSlide && (
-                    <div className="absolute inset-0 bg-sogem-gold/20"></div>
+                    <div className="absolute inset-0 bg-sogem-orange/20"></div>
                   )}
                 </button>
               ))}
@@ -169,7 +169,7 @@ const GallerySlider = () => {
             {/* Barre de progression */}
             <div className="mt-6 bg-gray-200 rounded-full h-2 overflow-hidden">
               <div
-                className="h-full bg-sogem-gold transition-all duration-300 ease-linear"
+                className="h-full bg-sogem-orange transition-all duration-300 ease-linear"
                 style={{
                   width: `${((currentSlide + 1) / images.length) * 100}%`
                 }}
