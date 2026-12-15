@@ -9,7 +9,7 @@ type NavItem = { label: string; section?: string; to?: string };
 const navItems: NavItem[] = [
   { label: 'Accueil', section: 'accueil' },
   { label: 'Services', section: 'services' },
-  { label: 'Tarifs', section: 'tarifs' },
+  { label: 'Tarifs', to: '/tarifs' },
   { label: 'Formation', to: '/formation' },
   { label: 'Événements', to: '/evenements' },
   { label: 'Réservation', section: 'reservation' },
