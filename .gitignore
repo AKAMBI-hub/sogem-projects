@@ -11,3 +11,4 @@ dossier/
 *.log
 .env
 .env.*
+more/

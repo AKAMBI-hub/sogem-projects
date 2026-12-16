@@ -2,12 +2,13 @@ import React, { useState } from 'react';
 import { MapPin, Clock, Car, Phone, Share2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import ZoomableImage from '@/components/media/ZoomableImage';
 
 const LocationSection = () => {
   const [message, setMessage] = useState('');
 
   const handleShare = () => {
-    const addressText = "Fin clôture IITA, 2e Voie à gauche en quittant Carrefour IITA pour Tankpè Carrefour, Tankpè, Abomey-Calavi - Bénin";
+    const addressText = "Fin clôture IITA, 2e Vons à gauche en quittant Carrefour IITA pour Tankpè Carrefour, Tankpè, Abomey-Calavi - Bénin";
     if (navigator.share) {
       navigator.share({
         title: 'SOGEM PALACE - Localisation',
@@ -60,7 +61,7 @@ const LocationSection = () => {
                   <div>
                     <h3 className="font-bold text-gray-900 mb-2">Adresse</h3>
                     <p className="text-gray-600 leading-relaxed">
-                      Fin clôture IITA, 2e Voie à gauche en quittant Carrefour IITA pour Tankpè Carrefour
+                      Fin clôture IITA, 2e Vons à gauche en quittant Carrefour IITA pour Tankpè Carrefour
                     </p>
                     <p className="text-sm text-sogem-orange font-semibold mt-2">
                       Tankpè, Abomey-Calavi - Bénin
@@ -156,20 +157,29 @@ const LocationSection = () => {
         {/* Points de repère */}
         <div className="mt-16 bg-white rounded-2xl p-8 shadow-lg">
           <h3 className="text-2xl font-bold text-center text-gray-900 mb-8">Comment nous trouver</h3>
+          <div className="max-w-3xl mx-auto mb-10">
+            <ZoomableImage
+              src="/medias/plan-acces.jpg"
+              alt="Plan d'accès à SOGEM PALACE entre le carrefour IITA et le carrefour Tankpè"
+              className="aspect-[3/2] border border-gray-200 bg-white shadow-none"
+              imgClassName="object-contain"
+            />
+            <p className="text-center text-sm text-gray-500 mt-3">Plan d'accès : touchez l'image pour l'agrandir.</p>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="text-center">
               <div className="w-12 h-12 bg-sogem-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">
                 1
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Depuis le Carrefour IITA</h4>
-              <p className="text-sm text-gray-600">Prendre la direction de Tankpè Carrefour</p>
+              <p className="text-sm text-gray-600">Prendre la direction du carrefour Tankpè en longeant la clôture IITA.</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-sogem-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">
                 2
               </div>
               <h4 className="font-semibold text-gray-900 mb-2">Tourner à gauche</h4>
-              <p className="text-sm text-gray-600">Tourner à gauche dans la 2e voie.</p>
+              <p className="text-sm text-gray-600">Après l'immeuble PEBCO Bethesda, tourner à gauche dans la 2e Vons, au niveau de la mini-station SCB.</p>
             </div>
             <div className="text-center">
               <div className="w-12 h-12 bg-sogem-gold rounded-full flex items-center justify-center mx-auto mb-4 text-white font-bold">
