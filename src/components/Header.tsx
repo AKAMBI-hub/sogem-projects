@@ -1,17 +1,72 @@
 
 import React, { useState } from 'react';
-import { Menu, X, MapPin, Phone } from 'lucide-react';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
+import { Menu, X, Phone } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+
+type NavItem = { label: string; section?: string; to?: string };
+
+const navItems: NavItem[] = [
+  { label: 'Accueil', section: 'accueil' },
+  { label: 'Services', section: 'services' },
+  { label: 'Formation', to: '/formation' },
+  { label: 'Réservation', section: 'reservation' },
+  { label: 'Galerie', section: 'galerie' },
+  { label: 'Localisation', section: 'localisation' },
+];
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const location = useLocation();
+  const navigate = useNavigate();
+  const isHome = location.pathname === '/';
 
+  // Sur la page d'accueil : défilement vers la section.
+  // Depuis une autre page (ex. Formation) : retour à l'accueil puis défilement.
   const scrollToSection = (sectionId: string) => {
-    const element = document.getElementById(sectionId);
-    if (element) {
-      element.scrollIntoView({ behavior: 'smooth' });
-      setIsMenuOpen(false);
+    setIsMenuOpen(false);
+    if (!isHome) {
+      navigate(`/#${sectionId}`);
+      return;
     }
+    document.getElementById(sectionId)?.scrollIntoView({ behavior: 'smooth' });
+  };
+
+  const goToPage = (to: string) => {
+    setIsMenuOpen(false);
+    if (location.pathname === to) {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    } else {
+      navigate(to);
+    }
+  };
+
+  const linkClass = (item: NavItem, mobile = false) => {
+    const active = item.to ? location.pathname === item.to : false;
+    return [
+      mobile ? 'block px-4' : '',
+      'transition-colors cursor-pointer',
+      active ? 'text-sogem-orange font-semibold' : 'text-gray-700 hover:text-sogem-orange',
+    ].join(' ');
+  };
+
+  const renderLink = (item: NavItem, mobile = false) => {
+    const href = item.to ?? `/#${item.section}`;
+    return (
+      <a
+        key={item.label}
+        href={href}
+        onClick={(e) => {
+          e.preventDefault();
+          if (item.to) goToPage(item.to);
+          else if (item.section) scrollToSection(item.section);
+        }}
+        className={linkClass(item, mobile)}
+        aria-current={item.to && location.pathname === item.to ? 'page' : undefined}
+      >
+        {item.label}
+      </a>
+    );
   };
 
   return (
@@ -19,11 +74,18 @@ const Header = () => {
       <div className="container mx-auto px-4">
         <div className="flex items-center justify-between h-16">
           {/* Logo */}
-          <div className="flex items-center space-x-2">
+          <Link
+            to="/"
+            onClick={() => {
+              setIsMenuOpen(false);
+              if (isHome) window.scrollTo({ top: 0, behavior: 'smooth' });
+            }}
+            className="flex items-center space-x-2"
+          >
             <div className="w-10 h-10 rounded-lg overflow-hidden">
-              <img 
-                src="/lovable-uploads/logo_sogem-palace.png" 
-                alt="SOGEM PALACE Logo" 
+              <img
+                src="/lovable-uploads/logo_sogem-palace.png"
+                alt="SOGEM PALACE Logo"
                 className="w-full h-full object-contain"
               />
             </div>
@@ -31,15 +93,11 @@ const Header = () => {
               <h1 className="text-xl font-bold text-gray-900">SOGEM PALACE</h1>
               <p className="text-xs text-gray-500">Centre d'affaires & Coworking</p>
             </div>
-          </div>
+          </Link>
 
           {/* Navigation Desktop */}
-          <nav className="hidden md:flex items-center space-x-8">
-            <a href="#accueil" onClick={() => scrollToSection('accueil')} className="text-gray-700 hover:text-sogem-orange transition-colors cursor-pointer">Accueil</a>
-            <a href="#services" onClick={() => scrollToSection('services')} className="text-gray-700 hover:text-sogem-orange transition-colors cursor-pointer">Services</a>
-            <a href="#reservation" onClick={() => scrollToSection('reservation')} className="text-gray-700 hover:text-sogem-orange transition-colors cursor-pointer">Réservation</a>
-            <a href="#galerie" onClick={() => scrollToSection('galerie')} className="text-gray-700 hover:text-sogem-orange transition-colors cursor-pointer">Galerie</a>
-            <a href="#localisation" onClick={() => scrollToSection('localisation')} className="text-gray-700 hover:text-sogem-orange transition-colors cursor-pointer">Localisation</a>
+          <nav className="hidden md:flex items-center space-x-6 lg:space-x-8">
+            {navItems.map((item) => renderLink(item))}
           </nav>
 
           {/* Contact Info Desktop */}
@@ -50,7 +108,7 @@ const Header = () => {
                 +229 01 95 95 71 42
               </a>
             </div>
-            <Button 
+            <Button
               onClick={() => scrollToSection('reservation')}
               className="bg-sogem-orange hover:bg-sogem-orange-dark text-white"
             >
@@ -62,6 +120,7 @@ const Header = () => {
           <button
             className="md:hidden"
             onClick={() => setIsMenuOpen(!isMenuOpen)}
+            aria-label={isMenuOpen ? 'Fermer le menu' : 'Ouvrir le menu'}
           >
             {isMenuOpen ? <X size={24} /> : <Menu size={24} />}
           </button>
@@ -71,11 +130,7 @@ const Header = () => {
         {isMenuOpen && (
           <div className="md:hidden bg-white border-t">
             <nav className="py-4 space-y-4">
-              <a href="#accueil" onClick={() => scrollToSection('accueil')} className="block text-gray-700 hover:text-sogem-orange transition-colors px-4">Accueil</a>
-              <a href="#services" onClick={() => scrollToSection('services')} className="block text-gray-700 hover:text-sogem-orange transition-colors px-4">Services</a>
-              <a href="#reservation" onClick={() => scrollToSection('reservation')} className="block text-gray-700 hover:text-sogem-orange transition-colors px-4">Réservation</a>
-              <a href="#galerie" onClick={() => scrollToSection('galerie')} className="block text-gray-700 hover:text-sogem-orange transition-colors px-4">Galerie</a>
-              <a href="#localisation" onClick={() => scrollToSection('localisation')} className="block text-gray-700 hover:text-sogem-orange transition-colors px-4">Localisation</a>
+              {navItems.map((item) => renderLink(item, true))}
               <div className="px-4 pt-4 border-t">
                 <div className="flex items-center space-x-2 mb-3">
                   <Phone size={16} />
@@ -83,7 +138,7 @@ const Header = () => {
                     +229 01 95 95 71 42
                   </a>
                 </div>
-                <Button 
+                <Button
                   onClick={() => scrollToSection('reservation')}
                   className="w-full bg-sogem-orange hover:bg-sogem-orange-dark text-white"
                 >
